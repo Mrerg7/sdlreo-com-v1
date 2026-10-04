@@ -1,12 +1,14 @@
 export const SITE = {
   name: 'sdlreo.com',
-  title: 'sdlreo.com | Premium Domain for Scottsdale REO & Bank-Owned Real Estate',
+  title: 'sdlreo.com | Premium Domain for Sale | SDL REO Scottsdale',
   description:
-    'sdlreo.com — The premium domain for the leading Scottsdale, AZ REO (Real Estate Owned) specialist. Perfect for bank-owned properties, motivated seller opportunities, and below-market real estate in Arizona’s most desirable luxury market.',
+    'sdlreo.com for sale — premium REO domain for Scottsdale bank-owned, foreclosure & motivated-seller real estate. Confidential inquiry, secure Escrow.com transfer. Inquire now — 1 of 1 asset.',
   url: 'https://sdlreo.com/',
   email: 'sales@desertrich.com',
   locale: 'en_US',
   location: 'Scottsdale, Arizona',
+  keywords:
+    'buy REO domains, sdlreo.com for sale, premium domain names, Scottsdale REO domain, bank-owned domain for sale, foreclosure domain, investment domains, brandable domains, expired domains, domain marketplace',
   googleSiteVerification: '0OMNnyaK-OpvabM-rxF22UYvaBR2BP54k9Kgrqx5blQ',
 } as const;
 

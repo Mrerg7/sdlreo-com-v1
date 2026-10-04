@@ -1,0 +1,17 @@
+{
+  "name": "sdlreo.com — Premium REO Domain for Sale",
+  "short_name": "sdlreo.com",
+  "description": "sdlreo.com for sale — premium domain for Scottsdale REO, bank-owned & motivated-seller real estate. Secure escrow transfer. Inquire now — 1 of 1 asset.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/4a362e58-fd71-4492-7b91-c6450666d200/public",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

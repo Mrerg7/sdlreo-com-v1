@@ -2,54 +2,107 @@
 import { ACQUISITION_MAILTO } from '../config/site';
 ---
 
-<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 dark:bg-slate-950/90 dark:border-white/10" aria-label="Primary">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex justify-between items-center h-16 sm:h-20 gap-3">
-      <a href="/" class="flex items-center gap-x-2 sm:gap-x-3 min-w-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 bg-slate-900 rounded-2xl flex items-center justify-center">
-          <span class="text-white font-bold text-base sm:text-xl tracking-tighter">SDL</span>
+    <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
+      <a href="/" class="tap-target flex items-center gap-x-2 sm:gap-x-3 min-w-0 rounded-xl" aria-label="sdlreo.com home">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 bg-slate-900 rounded-2xl flex items-center justify-center dark:bg-white">
+          <span class="text-white font-bold text-base sm:text-xl tracking-tighter dark:text-slate-900">SDL</span>
         </div>
-        <div class="font-semibold text-base sm:text-xl tracking-tighter text-slate-900 truncate">
+        <div class="font-semibold text-base sm:text-xl tracking-tighter text-slate-900 truncate dark:text-white">
           sdlreo<span class="text-amber-brand">.</span>com
         </div>
       </a>
 
       <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-        <a href="#why" class="text-slate-600 hover:text-slate-900 transition-colors">Why This Domain</a>
-        <a href="#perfect-for" class="text-slate-600 hover:text-slate-900 transition-colors">Perfect For</a>
-        <a href="#market" class="text-slate-600 hover:text-slate-900 transition-colors">Scottsdale REO Market</a>
-        <a href="#acquire" class="text-slate-600 hover:text-slate-900 transition-colors">Inquire</a>
+        <a href="#why" class="tap-target inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">Why This Domain</a>
+        <a href="#perfect-for" class="tap-target inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">Perfect For</a>
+        <a href="#market" class="tap-target inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">REO Market</a>
+        <a href="#faq" class="tap-target inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">FAQ</a>
+        <a href="#acquire" class="tap-target inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">Inquire</a>
       </div>
 
-      <div class="flex items-center gap-x-2 sm:gap-x-3 shrink-0">
+      <div class="flex items-center gap-x-2 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="tap-target inline-flex items-center justify-center rounded-2xl border border-slate-300 px-3 text-sm dark:border-white/15"
+          aria-label="Toggle dark mode"
+          title="Toggle dark / light mode"
+        >
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
         <a
           href="https://sdl.contact"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden md:inline text-xs px-4 py-2 border border-slate-300 hover:bg-slate-100 rounded-3xl font-medium text-slate-600 transition-colors"
+          class="tap-target hidden md:inline-flex items-center text-xs px-4 border border-slate-300 hover:bg-slate-100 rounded-3xl font-medium text-slate-600 transition-colors dark:border-white/15 dark:text-slate-300"
         >
           SDL Portfolio
         </a>
         <a
-          href={ACQUISITION_MAILTO}
-          class="inline-flex min-h-11 items-center justify-center px-4 sm:px-6 py-2.5 bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-3xl transition-all active:scale-[0.985] whitespace-nowrap"
+          href="#acquire"
+          data-track="cta-nav-make-offer"
+          class="tap-target inline-flex items-center justify-center px-4 sm:px-6 bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-3xl transition-all active:scale-[0.985] whitespace-nowrap dark:bg-white dark:text-slate-900"
         >
           <span class="sm:hidden">Offer</span>
           <span class="hidden sm:inline">Make an Offer</span>
         </a>
+        <button
+          id="menu-button"
+          type="button"
+          class="tap-target inline-flex items-center justify-center rounded-2xl border border-slate-300 px-3 text-xl md:hidden dark:border-white/15"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
       </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden dark:border-white/10 dark:bg-slate-950">
+    <div class="grid gap-1 text-base font-medium">
+      <a href="#why" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">Why This Domain</a>
+      <a href="#perfect-for" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">Perfect For</a>
+      <a href="#market" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">REO Market</a>
+      <a href="#portfolio" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">Portfolio</a>
+      <a href="#faq" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">FAQ</a>
+      <a href="#acquire" data-track="cta-mobile-inquire" class="tap-target flex items-center rounded-xl px-2 font-semibold text-amber-brand">Inquire to Purchase →</a>
     </div>
   </div>
 </nav>
 
 <script>
+  // Theme toggle (persisted, respects OS)
+  try {
+    const root = document.documentElement;
+    const stored = localStorage.getItem('sdl-theme');
+    if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('sdl-theme', isDark ? 'dark' : 'light');
+    });
+  } catch {}
+  // Mobile menu
+  const btn = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(!!open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    menu.classList.add('hidden');
+    btn?.setAttribute('aria-expanded', 'false');
+  }));
+  // Nav scroll shadow
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
     if (!nav) return;
-    if (window.scrollY > 20) {
-      nav.classList.add('nav-scrolled');
-    } else {
-      nav.classList.remove('nav-scrolled');
-    }
-  });
+    if (window.scrollY > 20) nav.classList.add('nav-scrolled');
+    else nav.classList.remove('nav-scrolled');
+  }, { passive: true });
 </script>

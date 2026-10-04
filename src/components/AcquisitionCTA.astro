@@ -6,7 +6,7 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
   <div class="max-w-3xl mx-auto px-4 sm:px-6">
     <div class="text-center mb-8 sm:mb-10">
       <div class="inline px-4 py-1 rounded-3xl bg-white/10 text-white text-xs tracking-[1.5px] font-medium mb-4">
-        SERIOUS INQUIRIES ONLY
+        SERIOUS INQUIRIES ONLY &bull; 1 OF 1 ASSET
       </div>
       <h2 class="text-white text-3xl sm:text-4xl md:text-5xl tracking-tighter font-semibold">
         Ready to own sdlreo.com?
@@ -15,36 +15,63 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
         Premium, niche-specific real estate domains that convey authority in specialized segments
         like REO are rare. Contact us for prompt, confidential discussion.
       </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-white/60">
+        <span>🛡️ Escrow.com protected</span>
+        <span>🔒 Registrar-lock transfer</span>
+        <span>🤝 Transaction guarantee</span>
+      </div>
     </div>
 
-    <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl text-center">
-      <p class="text-xs font-semibold tracking-wider text-slate-500 mb-4">ACQUISITION CONTACT</p>
-      <a
-        href={`mailto:${SITE.email}`}
-        class="block text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 hover:text-amber-brand transition-colors break-all"
-      >
-        {SITE.email}
-      </a>
+    <div id="acquire-offer" class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl">
+      <p class="text-xs font-semibold tracking-wider text-slate-500 mb-4 text-center">MAKE AN OFFER — CONFIDENTIAL</p>
+      <form id="inquire-form" class="grid gap-3" novalidate>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input name="name" type="text" autocomplete="name" required minlength="2" placeholder="Full name" aria-label="Full name"
+            class="tap-target w-full rounded-2xl border border-slate-200 px-4 text-base placeholder:text-slate-400" />
+          <input name="email" type="email" autocomplete="email" required placeholder="Email address" aria-label="Email address"
+            class="tap-target w-full rounded-2xl border border-slate-200 px-4 text-base placeholder:text-slate-400" />
+        </div>
+        <select name="useCase" required aria-label="Intended use"
+          class="tap-target w-full rounded-2xl border border-slate-200 px-4 text-base text-slate-700">
+          <option value="">Intended use…</option>
+          <option>REO specialist realtor / brokerage</option>
+          <option>REO investor / acquisition firm</option>
+          <option>Fix-and-flip / renovation brand</option>
+          <option>REO marketplace / listing platform</option>
+          <option>Lender / asset-manager partner</option>
+          <option>Education / consulting brand</option>
+          <option>Other</option>
+        </select>
+        <input name="budget" type="text" inputmode="text" placeholder="Budget range (optional)" aria-label="Budget range"
+          class="tap-target w-full rounded-2xl border border-slate-200 px-4 text-base placeholder:text-slate-400" />
+        <textarea name="message" rows="3" maxlength="2000" placeholder="Timeline, offer, questions (optional)" aria-label="Message"
+          class="w-full rounded-2xl border border-slate-200 px-4 py-3 text-base placeholder:text-slate-400"></textarea>
+        <!-- Honeypot -->
+        <input name="company_website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <p id="inquire-status" class="hidden text-sm rounded-2xl px-4 py-3" role="status" aria-live="polite"></p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="submit" data-track="cta-form-submit"
+            class="tap-target inline-flex flex-1 items-center justify-center px-8 bg-slate-900 hover:bg-black text-white font-semibold rounded-3xl text-sm sm:text-base transition-all active:scale-[0.985]">
+            Submit Confidential Inquiry
+          </button>
+          <a href={ACQUISITION_MAILTO} data-track="cta-form-mailto"
+            class="tap-target inline-flex items-center justify-center px-8 border border-slate-200 hover:bg-slate-50 font-medium rounded-3xl text-sm sm:text-base transition-all">
+            Email Instead
+          </a>
+        </div>
+      </form>
 
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-        <a
-          href={ACQUISITION_MAILTO}
-          class="inline-flex w-full sm:w-auto items-center justify-center px-8 sm:px-10 py-3.5 sm:py-4 bg-slate-900 hover:bg-black text-white font-semibold rounded-3xl text-sm sm:text-base transition-all active:scale-[0.985]"
-        >
-          Inquire About Acquisition
+      <div class="mt-6 border-t border-slate-100 pt-6 text-center">
+        <p class="text-xs font-semibold tracking-wider text-slate-500 mb-2">PREFER EMAIL?</p>
+        <a href={`mailto:${SITE.email}`} class="block text-xl sm:text-2xl font-semibold text-slate-900 hover:text-amber-brand transition-colors break-all">
+          {SITE.email}
         </a>
-        <button
-          id="copy-email-btn"
-          type="button"
-          class="inline-flex w-full sm:w-auto items-center justify-center px-8 py-3.5 sm:py-4 border border-slate-200 hover:bg-slate-50 font-medium rounded-3xl text-sm sm:text-base transition-all"
-        >
+        <button id="copy-email-btn" type="button"
+          class="tap-target mt-4 inline-flex items-center justify-center px-8 border border-slate-200 hover:bg-slate-50 font-medium rounded-3xl text-sm transition-all">
           <span id="copy-btn-text">Copy Contact Email</span>
         </button>
+        <p class="text-xs text-slate-400 mt-4">We typically respond within 24–48 hours. All inquiries are confidential.</p>
       </div>
-
-      <p class="text-center text-xs text-slate-400 mt-6">
-        We typically respond within 24–48 hours. All inquiries are confidential.
-      </p>
     </div>
   </div>
 </section>
@@ -52,18 +79,62 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
 <script>
   function copyEmail() {
     const email = 'sales@desertrich.com';
-    navigator.clipboard.writeText(email).then(() => {
-      const btn = document.getElementById('copy-btn-text');
-      if (btn) {
-        const original = btn.textContent;
-        btn.textContent = 'Copied to clipboard!';
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 2200);
-      }
-    }).catch(() => {
-      window.location.href = 'mailto:sales@desertrich.com';
-    });
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copy-btn-text');
+        if (btn) {
+          const original = btn.textContent;
+          btn.textContent = 'Copied to clipboard!';
+          setTimeout(() => { btn.textContent = original; }, 2200);
+        }
+      }).catch(() => { window.location.href = 'mailto:' + email; });
+    } else {
+      window.location.href = 'mailto:' + email;
+    }
   }
   document.getElementById('copy-email-btn')?.addEventListener('click', copyEmail);
+
+  // Inquiry form -> POST /api/inquire with mailto fallback
+  const form = document.getElementById('inquire-form');
+  const status = document.getElementById('inquire-status');
+  function showStatus(msg, ok) {
+    if (!status) return;
+    status.classList.remove('hidden');
+    status.textContent = msg;
+    status.className = ok
+      ? 'text-sm rounded-2xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200'
+      : 'text-sm rounded-2xl px-4 py-3 bg-red-50 text-red-800 border border-red-200';
+  }
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') || ''),
+      email: String(fd.get('email') || ''),
+      useCase: String(fd.get('useCase') || ''),
+      budget: String(fd.get('budget') || ''),
+      message: String(fd.get('message') || ''),
+      company_website: String(fd.get('company_website') || ''),
+    };
+    if (payload.name.trim().length < 2) return showStatus('Please enter your name.', false);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email.trim())) return showStatus('Please enter a valid email.', false);
+    if (!payload.useCase) return showStatus('Please choose an intended use.', false);
+    showStatus('Sending…', true);
+    try {
+      const res = await fetch('/api/inquire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok !== false) {
+        showStatus('Inquiry received. We reply within 24–48 hours. For urgency, email sales@desertrich.com.', true);
+        form.reset();
+      } else {
+        showStatus(data.error || 'Something went wrong — please email sales@desertrich.com.', false);
+      }
+    } catch {
+      showStatus('Network issue — please email sales@desertrich.com directly.', false);
+    }
+  });
 </script>

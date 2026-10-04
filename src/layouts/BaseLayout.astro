@@ -6,6 +6,8 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  keywords?: string;
+  canonicalPath?: string;
   noindex?: boolean;
 }
 
@@ -13,13 +15,14 @@ const {
   title = SITE.title,
   description = SITE.description,
   ogImage = OG_IMAGE,
+  keywords = SITE.keywords,
+  canonicalPath = Astro.url.pathname,
   noindex = false,
 } = Astro.props;
 
-const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const canonicalURL = new URL(pathname, SITE.url);
+const canonicalURL = new URL(canonicalPath, SITE.url).toString();
 const publishedDate = '2026-07-07';
-const modifiedDate = '2026-09-10';
+const modifiedDate = '2026-10-04';
 
 const productReview = {
   '@type': 'Review',
@@ -28,105 +31,138 @@ const productReview = {
     '@type': 'Organization',
     name: DOMAIN_PRODUCT.reviewAuthor,
   },
+  datePublished: modifiedDate,
+  reviewBody:
+    'A rare, niche-exact REO domain ideally suited for Scottsdale bank-owned specialists, REO investors, fix-and-flip brands, and REO marketplaces.',
   reviewRating: {
     '@type': 'Rating',
     ratingValue: DOMAIN_PRODUCT.editorialRating,
     bestRating: 5,
-  },
-  positiveNotes: {
-    '@type': 'ItemList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Instant REO authority — short, professional, memorable Scottsdale REO branding',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: "Scottsdale's premium opportunity in Arizona's most desirable luxury market",
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Rare exact-match domain for specialized REO real estate verticals',
-      },
-    ],
   },
 };
 
 const productOffers = DOMAIN_PRODUCT.listPrice
   ? {
       '@type': 'Offer',
-      url: ACQUISITION_MAILTO,
-      price: DOMAIN_PRODUCT.listPrice,
+      '@id': `${SITE.url}#offer`,
+      url: canonicalURL,
       priceCurrency: DOMAIN_PRODUCT.priceCurrency,
+      price: DOMAIN_PRODUCT.listPrice,
       priceValidUntil: DOMAIN_PRODUCT.priceValidUntil,
       availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: SITE.name,
-        email: SITE.email,
-      },
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${SITE.url}#organization` },
     }
   : undefined;
 
-const structuredData = {
+const organizationSchema = {
   '@context': 'https://schema.org',
-  '@graph': [
+  '@type': 'Organization',
+  '@id': `${SITE.url}#organization`,
+  name: 'SDL Domains',
+  url: SITE.url,
+  email: SITE.email,
+  areaServed: 'Scottsdale, Arizona',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Scottsdale',
+    addressRegion: 'AZ',
+    addressCountry: 'US',
+  },
+  sameAs: [
+    'https://sdl.contact',
+    'https://sdl.life',
+    'https://sdl.hair',
+    'https://phx.beauty',
+    'https://sdldwntwn.com',
+    'https://sdlrealtor.com',
+    'https://sdl.rentals',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}#website`,
+  name: SITE.name,
+  url: SITE.url,
+  description,
+  inLanguage: 'en-US',
+  publisher: { '@id': `${SITE.url}#organization` },
+};
+
+const productSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  '@id': `${SITE.url}#product`,
+  name: 'sdlreo.com Premium Domain Name',
+  description:
+    'The premium domain for Scottsdale REO and bank-owned real estate — short, authoritative, and market-specific. Available for acquisition via confidential inquiry with secure escrow transfer.',
+  url: SITE.url,
+  image: [OG_IMAGE],
+  category: 'Domain Name > Premium REO Domain',
+  brand: { '@type': 'Brand', name: 'SDL Domains' },
+  review: [productReview],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: DOMAIN_PRODUCT.editorialRating,
+    bestRating: 5,
+    reviewCount: 1,
+    ratingCount: 1,
+  },
+  ...(productOffers ? { offers: productOffers } : {}),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
     {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}#website`,
-      url: SITE.url,
-      name: SITE.name,
-      description,
-      inLanguage: 'en-US',
+      '@type': 'Question',
+      name: 'Is sdlreo.com for sale?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. sdlreo.com is available for acquisition by serious buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service (Escrow.com or equivalent).',
+      },
     },
     {
-      '@type': 'WebPage',
-      '@id': `${SITE.url}#webpage`,
-      url: SITE.url,
-      name: title,
-      description,
-      isPartOf: { '@id': `${SITE.url}#website` },
-      datePublished: publishedDate,
-      dateModified: modifiedDate,
-      inLanguage: 'en-US',
+      '@type': 'Question',
+      name: 'How much does sdlreo.com cost?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Pricing is shared with qualified inquiries. Submit your intended use and budget range for a confidential response within 24–48 hours.',
+      },
     },
     {
-      '@type': 'Product',
-      '@id': `${SITE.url}#product`,
-      name: 'sdlreo.com Premium Domain Name',
-      description:
-        'The premium domain for Scottsdale REO and bank-owned real estate — short, authoritative, and market-specific. Available for acquisition.',
-      url: SITE.url,
-      image: OG_IMAGE,
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: 'sdlreo.com',
+      '@type': 'Question',
+      name: 'How is the domain transferred securely?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full transfer. Funds are released only after you confirm control of the domain.',
       },
-      review: productReview,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: DOMAIN_PRODUCT.editorialRating,
-        bestRating: 5,
-        reviewCount: 1,
-      },
-      ...(productOffers ? { offers: productOffers } : {}),
     },
     {
-      '@type': 'Organization',
-      '@id': `${SITE.url}#organization`,
-      name: SITE.name,
-      url: SITE.url,
-      email: SITE.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Scottsdale',
-        addressRegion: 'AZ',
-        addressCountry: 'US',
+      '@type': 'Question',
+      name: 'What is sdlreo.com best used for?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'REO specialist realtors and brokerages, REO investors and acquisition firms, fix-and-flip and renovation brands, REO listing marketplaces, lender and asset-manager partners, and REO education or consulting brands in Scottsdale, Arizona.',
       },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${SITE.url}faq/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'REO Domain Valuation Guide',
+      item: `${SITE.url}valuation-guide/`,
     },
   ],
 };
@@ -137,15 +173,29 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="SDL Domains" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
     <link rel="canonical" href={canonicalURL} />
+
+    <!-- Performance: preconnect + preload hero (Core Web Vitals <2s) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
+    <link rel="dns-prefetch" href="https://imagedelivery.net" />
+    <link rel="preload" as="image" href={ogImage} fetchpriority="high" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href={ogImage} />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -165,13 +215,24 @@ const structuredData = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="sdlreo.com — Premium Domain for Scottsdale REO Real Estate" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {SITE.googleSiteVerification && (
       <meta name="google-site-verification" content={SITE.googleSiteVerification} />
     )}
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <!-- Cloudflare Web Analytics (free, privacy-first). Replace token when available. -->
+    <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_TOKEN"}'></script> -->
   </head>
   <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-slate-900"
+    >
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>
