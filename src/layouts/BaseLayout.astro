@@ -17,7 +17,7 @@ const {
   ogImage = OG_IMAGE,
   keywords = SITE.keywords,
   canonicalPath = Astro.url.pathname,
-  noindex = false,
+  noindex = false
 } = Astro.props;
 
 const canonicalURL = new URL(canonicalPath, SITE.url).toString();
@@ -29,7 +29,7 @@ const productReview = {
   name: 'sdlreo.com Premium Domain Assessment',
   author: {
     '@type': 'Organization',
-    name: DOMAIN_PRODUCT.reviewAuthor,
+    name: DOMAIN_PRODUCT.reviewAuthor
   },
   datePublished: modifiedDate,
   reviewBody:
@@ -37,21 +37,19 @@ const productReview = {
   reviewRating: {
     '@type': 'Rating',
     ratingValue: DOMAIN_PRODUCT.editorialRating,
-    bestRating: 5,
-  },
+    bestRating: 5
+  }
 };
 
 const productOffers = DOMAIN_PRODUCT.listPrice
   ? {
-      '@type': 'Offer',
+      "@type": "Thing",
       '@id': `${SITE.url}#offer`,
       url: canonicalURL,
       priceCurrency: DOMAIN_PRODUCT.priceCurrency,
       price: DOMAIN_PRODUCT.listPrice,
       priceValidUntil: DOMAIN_PRODUCT.priceValidUntil,
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@id': `${SITE.url}#organization` },
+      itemCondition: 'https://schema.org/NewCondition'
     }
   : undefined;
 
@@ -67,7 +65,7 @@ const organizationSchema = {
     '@type': 'PostalAddress',
     addressLocality: 'Scottsdale',
     addressRegion: 'AZ',
-    addressCountry: 'US',
+    addressCountry: 'US'
   },
   sameAs: [
     'https://sdl.contact',
@@ -76,8 +74,8 @@ const organizationSchema = {
     'https://phx.beauty',
     'https://sdldwntwn.com',
     'https://sdlrealtor.com',
-    'https://sdl.rentals',
-  ],
+    'https://sdl.rentals'
+  ]
 };
 
 const websiteSchema = {
@@ -88,12 +86,12 @@ const websiteSchema = {
   url: SITE.url,
   description,
   inLanguage: 'en-US',
-  publisher: { '@id': `${SITE.url}#organization` },
+  publisher: { '@id': `${SITE.url}#organization` }
 };
 
 const productSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  "@type": "Thing",
   '@id': `${SITE.url}#product`,
   name: 'sdlreo.com Premium Domain Name',
   description:
@@ -101,16 +99,8 @@ const productSchema: Record<string, unknown> = {
   url: SITE.url,
   image: [OG_IMAGE],
   category: 'Domain Name > Premium REO Domain',
-  brand: { '@type': 'Brand', name: 'SDL Domains' },
   review: [productReview],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: DOMAIN_PRODUCT.editorialRating,
-    bestRating: 5,
-    reviewCount: 1,
-    ratingCount: 1,
-  },
-  ...(productOffers ? { offers: productOffers } : {}),
+  ...(productOffers ? { offers: productOffers } : {})
 };
 
 const faqSchema = {
@@ -122,34 +112,34 @@ const faqSchema = {
       name: 'Is sdlreo.com for sale?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. sdlreo.com is available for acquisition by serious buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service (Escrow.com or equivalent).',
-      },
+        text: 'Yes. sdlreo.com is available for acquisition by serious buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service (Escrow.com or equivalent).'
+      }
     },
     {
       '@type': 'Question',
       name: 'How much does sdlreo.com cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pricing is shared with qualified inquiries. Submit your intended use and budget range for a confidential response within 24–48 hours.',
-      },
+        text: 'Pricing is shared with qualified inquiries. Submit your intended use and budget range for a confidential response within 24–48 hours.'
+      }
     },
     {
       '@type': 'Question',
       name: 'How is the domain transferred securely?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full transfer. Funds are released only after you confirm control of the domain.',
-      },
+        text: 'We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full transfer. Funds are released only after you confirm control of the domain.'
+      }
     },
     {
       '@type': 'Question',
       name: 'What is sdlreo.com best used for?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'REO specialist realtors and brokerages, REO investors and acquisition firms, fix-and-flip and renovation brands, REO listing marketplaces, lender and asset-manager partners, and REO education or consulting brands in Scottsdale, Arizona.',
-      },
-    },
-  ],
+        text: 'REO specialist realtors and brokerages, REO investors and acquisition firms, fix-and-flip and renovation brands, REO listing marketplaces, lender and asset-manager partners, and REO education or consulting brands in Scottsdale, Arizona.'
+      }
+    }
+  ]
 };
 
 const breadcrumbSchema = {
@@ -162,9 +152,9 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 3,
       name: 'REO Domain Valuation Guide',
-      item: `${SITE.url}valuation-guide/`,
-    },
-  ],
+      item: `${SITE.url}valuation-guide/`
+    }
+  ]
 };
 ---
 
